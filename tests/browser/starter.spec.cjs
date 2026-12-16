@@ -30,12 +30,12 @@ test.describe('Eien Starter Browser Validation', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
       await page.evaluate(() => {
         const grid = document.createElement('div');
-        grid.className = 'kos-grid';
-        grid.style.setProperty('--kos-grid-min-item-size', '10rem');
+        grid.className = 'vl-grid';
+        grid.style.setProperty('--vl-grid-min-item-size', '10rem');
         grid.innerHTML = '<div>A</div><div>B</div>';
         document.querySelector('main').append(grid);
       });
-      await expect(page.locator('.kos-grid')).toHaveCSS('display', 'grid');
+      await expect(page.locator('.vl-grid')).toHaveCSS('display', 'grid');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     });
   }
@@ -137,35 +137,35 @@ test.describe('Eien Starter Browser Validation', () => {
     expect(duration).toBeLessThanOrEqual(0.001);
   });
 
-  test('koshi gutter and container mappings resolve custom token values', async ({ page }) => {
+  test('vaelis gutter and container mappings resolve custom token values', async ({ page }) => {
     await page.goto('/');
     const rootTokens = await page.evaluate(() => {
       const s = window.getComputedStyle(document.documentElement);
       return {
-        desktopSm: s.getPropertyValue('--kos-sys-size-desktop-sm').trim(),
-        desktopLg: s.getPropertyValue('--kos-sys-size-desktop-lg').trim(),
-        widescreen: s.getPropertyValue('--kos-sys-size-widescreen').trim(),
-        kosGutter: s.getPropertyValue('--kos-gutter').trim()
+        desktopSm: s.getPropertyValue('--vl-sys-size-desktop-sm').trim(),
+        desktopLg: s.getPropertyValue('--vl-sys-size-desktop-lg').trim(),
+        widescreen: s.getPropertyValue('--vl-sys-size-widescreen').trim(),
+        vlGutter: s.getPropertyValue('--vl-gutter').trim()
       };
     });
     expect(rootTokens.desktopSm).toBe('45rem');
     expect(rootTokens.desktopLg).toBe('65rem');
     expect(rootTokens.widescreen).toBe('100rem');
-    expect(rootTokens.kosGutter).toMatch(/^clamp\(1\.5rem/);
+    expect(rootTokens.vlGutter).toMatch(/^clamp\(1\.5rem/);
 
     await page.evaluate(() => {
       const containerDefault = document.createElement('div');
       containerDefault.id = 'container-default';
-      containerDefault.className = 'kos-container';
+      containerDefault.className = 'vl-container';
 
       const containerNarrow = document.createElement('div');
       containerNarrow.id = 'container-narrow';
-      containerNarrow.className = 'kos-container';
+      containerNarrow.className = 'vl-container';
       containerNarrow.setAttribute('container-type', 'narrow');
 
       const containerWide = document.createElement('div');
       containerWide.id = 'container-wide';
-      containerWide.className = 'kos-container';
+      containerWide.className = 'vl-container';
       containerWide.setAttribute('container-type', 'wide');
 
       document.querySelector('main').append(containerDefault, containerNarrow, containerWide);

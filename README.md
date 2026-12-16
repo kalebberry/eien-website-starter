@@ -1,6 +1,6 @@
 # Eien Website Starter
 
-A minimal Astro foundation for handcrafted websites. Eien provides design tokens, themes, reusable components and native CSS architecture; Kōshi provides spatial composition.
+A minimal Astro foundation for handcrafted websites. Eien provides design tokens, themes, reusable components and native CSS architecture; Vaelis provides spatial composition.
 
 ## Getting started
 
@@ -14,9 +14,9 @@ Edit `src/pages/index.astro` to start your site. No public demo or playground is
 
 ## Styles
 
-The 7–1-inspired architecture uses eight directories and one entry point: abstracts, base, themes, vendors, compositions, components, pages and utilities. Each has an index.css; main.css declares cascade order. Reset is imported separately into its own layer. Edit color/type tokens in `src/design-tokens/tokens.json`; spacing lives in `src/styles/abstracts/space-sizes.css`. Generated font and theme CSS is refreshed on dev/build. Kōshi Core v0.2.0 is vendored as the LF source from its release tag; see documentation/koshi-vendor.md. Use native Kōshi APIs, not legacy data-cols/data-span.
+The 7–1-inspired architecture uses eight directories and one entry point: abstracts, base, themes, vendors, compositions, components, pages and utilities. Each has an index.css; main.css declares cascade order. Reset is imported separately into its own layer. Edit color/type tokens in `src/design-tokens/tokens.json`; spacing lives in `src/styles/abstracts/space-sizes.css`. Generated font and theme CSS is refreshed on dev/build. Vaelis Core is vendored from a pinned upstream commit; see documentation/vaelis-vendor.md. Use native Vaelis APIs, not legacy data-cols/data-span.
 
-Vue, Pinia and GSAP remain installed for optional use in this initial migration; the starter page does not hydrate any islands. The Kōshi Agent Skill is optional development guidance.
+Vue, Pinia and GSAP remain installed for optional use in this initial migration; the starter page does not hydrate any islands. The Vaelis Agent Skill is optional development guidance.
 
 ## Verification
 

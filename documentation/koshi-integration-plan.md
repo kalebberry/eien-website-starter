@@ -1,3 +1,5 @@
+> **Historical record:** This plan documents the original Kōshi integration. The current starter uses Vaelis; see [Vaelis vendor provenance](vaelis-vendor.md) and [current styling guidance](../context/styling.md). Do not use the legacy namespace or version pin below for new work.
+
 # Eien Starter — Kōshi Foundation Integration
 
 Status: Planning baseline (no runtime or CSS migrations in this commit).
