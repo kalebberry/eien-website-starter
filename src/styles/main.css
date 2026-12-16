@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@layer reset, tokens, base, themes, kos-grid, compositions, components, pages, utilities;
+@layer reset, tokens, base, themes, vl-grid, compositions, components, pages, utilities;
 @import "./base/reset.css" layer(reset);
 @import "./abstracts/index.css" layer(tokens);
 @import "./base/index.css" layer(base);
@@ -11,9 +11,9 @@
 @import "./utilities/index.css" layer(utilities);
 @layer compositions {
   :root {
-    --kos-gutter: var(--space-24);
-    --kos-sys-size-desktop-sm: 45rem;
-    --kos-sys-size-desktop-lg: 65rem;
-    --kos-sys-size-widescreen: 100rem;
+    --vl-gutter: var(--space-24);
+    --vl-sys-size-desktop-sm: 45rem;
+    --vl-sys-size-desktop-lg: 65rem;
+    --vl-sys-size-widescreen: 100rem;
   }
 }
